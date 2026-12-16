@@ -40,9 +40,8 @@ body.changing .wob{animation:wobble 1s var(--ease)}
 
 <style>
 .shell{position:fixed;top:0;left:0;right:0;bottom:0;transition:transform 20s linear}
-.main{position:absolute;top:50%;left:50%;display:flex;align-items:center;transform:translate(-50%,-50%);transition:transform 1.2s var(--ease),opacity 1.2s ease}
-body.q-on .main{transform:translate(calc(-50% - var(--u)*22),-50%)}
-body.lyr-on .main{transform:translate(calc(-50% - var(--u)*47),-50%) scale(.62)}
+.main{position:absolute;top:50%;left:calc(var(--u)*6.4);display:flex;align-items:center;transform:translateY(-50%);transform-origin:left center;transition:transform 1.2s var(--ease),opacity 1.2s ease}
+body.lyr-on .main{transform:translateY(-50%) scale(.64)}
 /* lyrics: current line bright and sharp, the rest soft and blurred, scrolling like a teleprompter */
 .lyrics{position:absolute;top:0;bottom:0;right:calc(var(--u)*7);width:calc(var(--u)*82);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .9s ease;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
 body.lyr-on .lyrics{opacity:1;pointer-events:auto}
@@ -53,7 +52,7 @@ body.lyr-on.q-on .lyrics{opacity:0;pointer-events:none}
 .ly.on{opacity:1;filter:none;transform:none;text-shadow:0 0 calc(var(--u)*3) var(--glow)}
 .ly.gap{font-size:calc(var(--u)*4);letter-spacing:.3em}
 
-.art-wrap{position:relative;flex:none;width:calc(var(--u)*50);height:calc(var(--u)*50);margin-right:calc(var(--u)*7);transition:transform 1.2s var(--spring)}
+.art-wrap{position:relative;flex:none;width:calc(var(--u)*62);height:calc(var(--u)*62);margin-right:calc(var(--u)*6);transition:transform 1.2s var(--spring)}
 body.paused .art-wrap{transform:scale(.93)}
 .art-glow{position:absolute;left:8%;right:8%;top:14%;bottom:-6%;border-radius:30%;background:var(--glow);filter:blur(calc(var(--u)*8));opacity:.65;animation:breathe 7s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.45;transform:scale(.94)}to{opacity:.85;transform:scale(1.05)}}
@@ -74,7 +73,7 @@ body.changing .art-wrap{animation:morph 1.2s var(--ease)}
   <div class="art-wrap" id="artWrap"><div class="art-glow"></div><img class="art" id="artA" alt=""><img class="art" id="artB" alt=""><div class="rim"></div></div>
 
   <style>
-  .meta{width:calc(var(--u)*56);min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .meta{width:calc(var(--u)*52);min-width:0;display:flex;flex-direction:column;justify-content:center}
   .swap{position:relative}
   .swap>span{display:block}
   .swap>.out{position:absolute;top:0;left:0;right:0;animation:txtOut .42s cubic-bezier(.3,0,.2,1) both}
@@ -182,7 +181,7 @@ body.no-clock .clock{opacity:0}
 /* portrait (phone preview) */
 @media (max-aspect-ratio:1/1){
   :root{--u:1vw}
-  .main{flex-direction:column;top:47%;transition:transform 1.2s var(--ease)}
+  .main{flex-direction:column;top:47%;left:50%;transform:translate(-50%,-50%);transform-origin:center;transition:transform 1.2s var(--ease)}
   body.q-on .main{transform:translate(-50%,-50%) translateY(-17vh) scale(.62)}
   .btn.small svg{width:4.2vw;height:4.2vw}
   body.q-on .chip{opacity:0}
@@ -300,28 +299,29 @@ function extract(img){
   cl.sort(function(a,b){return b.score-a.score});
   var pick=[cl[0]];
   function distinct(c){for(var i=0;i<pick.length;i++)if(hueDist(pick[i].h,c.h)<18&&Math.abs(pick[i].l-c.l)<.15)return false;return true}
-  for(k=1;k<cl.length&&pick.length<3;k++)if(cl[k].share>.004&&distinct(cl[k]))pick.push(cl[k]);
+  /* a second or third colour only counts if it's a real part of the cover, not a small logo or a few letters */
+  for(k=1;k<cl.length&&pick.length<3;k++)if(cl[k].share>=Math.max(.04,cl[0].share*.3)&&distinct(cl[k]))pick.push(cl[k]);
   /* only one colour on the cover: build companions from it so the field still has depth */
   while(pick.length<3){var b0=pick[0];pick.push({h:(b0.h+(pick.length===1?6:-6)+360)%360,s:b0.s,l:Math.max(.14,Math.min(.74,b0.l+(pick.length===1?.18:-.18))),share:0})}
   return pick;
 }
 function field(c){var s=c.s,l=c.l;if(s<.1)return[c.h,s,Math.max(.22,Math.min(.62,l))];
-  if(opts.vivid){s=Math.min(1,s*1.12+.06);l=Math.max(.26,Math.min(.64,l))}else{l=Math.max(.16,Math.min(.72,l))}return[c.h,s,l]}
+  if(opts.vivid){s=Math.min(1,Math.max(.62,s*1.25));l=Math.max(.34,Math.min(.6,l))}else{s=Math.min(1,Math.max(.45,s*1.1));l=Math.max(.24,Math.min(.66,l))}return[c.h,s,l]}
 function lum(f){var r=hsl2rgb(f[0],f[1],f[2]).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]}
 function rgba(c,a){return'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')'}
 
 /* ---------- living background ---------- */
 var sky=$('sky'),sx=sky.getContext('2d');
 var target=[[46,38,70],[70,48,90],[40,60,90],[90,70,120],[30,26,50]],now=target.map(function(c){return c.slice()});
-var blobs=[
-  {c:0,c2:3,x:.2,y:.28,ax:.3,ay:.26,sx:.36,sy:.45,p:0,r:.6},
-  {c:1,c2:4,x:.8,y:.72,ax:.28,ay:.3,sx:.41,sy:.33,p:2,r:.6},
-  {c:2,c2:0,x:.84,y:.2,ax:.26,ay:.22,sx:.5,sy:.4,p:4,r:.48},
-  {c:3,c2:1,x:.18,y:.84,ax:.28,ay:.22,sx:.39,sy:.52,p:1,r:.48},
-  {c:4,c2:2,x:.5,y:.5,ax:.36,ay:.32,sx:.27,sy:.35,p:3,r:.42},
-  {c:2,c2:3,x:.12,y:.5,ax:.16,ay:.36,sx:.46,sy:.29,p:5,r:.36},
-  {c:3,c2:2,x:.62,y:.15,ax:.3,ay:.16,sx:.33,sy:.44,p:2.5,r:.34},
-  {c:0,c2:2,x:.4,y:.9,ax:.3,ay:.12,sx:.31,sy:.38,p:3.7,r:.32}
+var blobs=[ /* colours only blend within one hue family, so different hues never mix into grey */
+  {c:0,c2:3,x:.2,y:.28,ax:.3,ay:.26,sx:.36,sy:.45,p:0,r:.62},
+  {c:1,c2:1,x:.8,y:.72,ax:.28,ay:.3,sx:.41,sy:.33,p:2,r:.5},
+  {c:4,c2:0,x:.84,y:.2,ax:.26,ay:.22,sx:.5,sy:.4,p:4,r:.5},
+  {c:3,c2:0,x:.18,y:.84,ax:.28,ay:.22,sx:.39,sy:.52,p:1,r:.48},
+  {c:0,c2:4,x:.5,y:.5,ax:.36,ay:.32,sx:.27,sy:.35,p:3,r:.44},
+  {c:2,c2:2,x:.12,y:.5,ax:.16,ay:.36,sx:.46,sy:.29,p:5,r:.34},
+  {c:4,c2:3,x:.62,y:.15,ax:.3,ay:.16,sx:.33,sy:.44,p:2.5,r:.36},
+  {c:1,c2:1,x:.4,y:.9,ax:.3,ay:.12,sx:.31,sy:.38,p:3.7,r:.3}
 ];
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sizeSky(){var w=220;sky.width=w;sky.height=Math.max(60,Math.round(w*innerHeight/innerWidth))}
@@ -340,7 +340,7 @@ function drawSky(ts){
   var k=1-Math.pow(1-.04,dt/16.7);
   for(var i=0;i<5;i++)for(var j=0;j<3;j++)now[i][j]+=(target[i][j]-now[i][j])*k;
   var W=sky.width,H=sky.height;
-  var g=sx.createLinearGradient(0,0,W,H);g.addColorStop(0,rgba(now[0],1));g.addColorStop(1,rgba(now[1],1));
+  var g=sx.createLinearGradient(0,0,W,H);g.addColorStop(0,rgba(now[0],1));g.addColorStop(1,rgba(now[4],1));
   sx.fillStyle=g;sx.fillRect(0,0,W,H);
   var sw=Math.sin(phase*.09)*1.1+phase*.02,hx=0,hy=0;
   for(var b=0;b<blobs.length;b++){var o=blobs[b];
@@ -378,8 +378,8 @@ function applyPalette(pal,wave){
   if(hueDist(a[0],b[0])<20&&Math.abs(a[2]-b[2])<.2)b[2]=cl(a[2]-.22,.12,.7);
   if(hueDist(a[0],c[0])<20&&Math.abs(a[2]-c[2])<.16)c[2]=cl(a[2]+.2,.2,.78);
   var A=hsl2rgb(a[0],a[1],a[2]),B=hsl2rgb(b[0],b[1],b[2]),C=hsl2rgb(c[0],c[1],c[2]);
-  target=[A,B,C,hsl2rgb(a[0],a[1]*.9,cl(a[2]+.26,.34,.84)),hsl2rgb(b[0],b[1],cl(b[2]-.26,.06,.45))];
-  if(wave){var r=$('artWrap').getBoundingClientRect();bloom={t0:performance.now(),x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight,c:A,c2:C}}
+  target=[A,B,C,hsl2rgb(a[0],Math.min(1,a[1]*1.05),cl(a[2]+.18,.4,.78)),hsl2rgb(a[0],Math.min(1,a[1]*1.1),cl(a[2]-.2,.12,.42))];
+  if(wave){var r=$('artWrap').getBoundingClientRect();bloom={t0:performance.now(),x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight,c:A,c2:target[3]}}
   document.body.classList.toggle('light',(lum(a)+lum(b))/2>.42);
 }
 var neutral=[{h:255,s:.25,l:.25},{h:280,s:.25,l:.32},{h:220,s:.25,l:.3}];
@@ -433,7 +433,8 @@ function tick(){
   var remaining=cur.duration-p,near=cur.playing&&cur.duration>0&&remaining<NEAR_END&&queueList.length>0;
   var active=Date.now()-lastInput<ACTIVE_MS;
   var inQ=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('q-item');
-  var show=opts.queue==='always'||(opts.queue==='auto'&&(near||active||inQ||Date.now()<qUntil));
+  var lyrOn=document.body.classList.contains('lyr-on');
+  var show=opts.queue==='always'||(opts.queue==='auto'&&(near||(active&&!lyrOn)||inQ||Date.now()<qUntil));
   if(show!==qShown){qShown=show;document.body.classList.toggle('q-on',show)}
   $('qCount').textContent=near?'in '+fmt(remaining):'';
   var first=document.querySelector('.q-item');if(first)first.classList.toggle('soon',near);
@@ -494,12 +495,11 @@ async function poll(){
   if(Date.now()<backoff)return;
   try{
     var st=await api('/me/player?additional_types=episode');
-    if(!st||!st.item){if(cur.id!=='none'){cur={id:'none',progress:0,duration:0,playing:false,stamp:Date.now()};setPlaying(false);showTrack({title:'Nothing playing',artist:'Start a song on any Spotify device'});showQueue([])}$('chip').textContent='';return}
+    if(!st||!st.item){if(cur.id!=='none'){cur={id:'none',progress:0,duration:0,playing:false,stamp:Date.now()};setPlaying(false);showTrack({title:'Nothing playing',artist:'Start a song on any Spotify device'});showQueue([])}return}
     var t=norm(st.item);
     if(t.id!==cur.id&&Date.now()<skipGuard)return;
     ctxUri=st.context?st.context.uri:'';
     if(Date.now()>seekGuard&&!dragging){cur.progress=st.progress_ms||0;cur.stamp=Date.now()}cur.duration=t.duration;setPlaying(st.is_playing);
-    $('chip').textContent=st.device?('Playing on '+st.device.name):'';
     if(t.id!==cur.id){cur.id=t.id;showTrack(t);lastQ=0;qUntil=Date.now()+5000}
     if(Date.now()-lastQ>15000){lastQ=Date.now();loadQueue()}
   }catch(e){if(e.status===403)toast('Spotify refused: '+e.message)}
@@ -574,8 +574,20 @@ function loadLyrics(t){
   if(t.lyrics){setLyrics(t.id,t.lyrics);return}
   if(!t.title||src!==spotify||!opts.lyrics)return;
   if(lyrCache[t.id]){setLyrics(t.id,lyrCache[t.id]);return}
-  var q='track_name='+encodeURIComponent(cleanName(t.title))+'&artist_name='+encodeURIComponent(String(t.artist||'').split(',')[0])+(t.duration?'&duration='+Math.round(t.duration/1000):'');
-  fetch('https://lrclib.net/api/get?'+q).then(function(r){return r.ok?r.json():null}).then(function(j){var lines=j&&j.syncedLyrics?parseLrc(j.syncedLyrics):[];lyrCache[t.id]=lines;setLyrics(t.id,lines)}).catch(function(){});
+  findLyrics(t).then(function(lrc){var lines=lrc?parseLrc(lrc):[];lyrCache[t.id]=lines;setLyrics(t.id,lines);
+    if(!lines.length&&opts.lyrics&&lyr.id===t.id)toast('No synced lyrics for this song')});
+}
+function getJSON(url){return fetch(url).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+function findLyrics(t){
+  var E=encodeURIComponent,api='https://lrclib.net/api/',tn=cleanName(t.title),an=String(t.artist||'').split(',')[0].trim(),d=t.duration?Math.round(t.duration/1000):0;
+  function best(arr){arr=(arr||[]).filter(function(x){return x&&x.syncedLyrics});if(!arr.length)return null;
+    arr.sort(function(a,b){return Math.abs((a.duration||0)-d)-Math.abs((b.duration||0)-d)});
+    return d&&Math.abs((arr[0].duration||d)-d)>15?null:arr[0].syncedLyrics}
+  /* 1) exact match with album + length  2) exact without album  3) search by title+artist  4) free-text search */
+  return getJSON(api+'get?track_name='+E(tn)+'&artist_name='+E(an)+(t.album?'&album_name='+E(cleanName(t.album)):'')+(d?'&duration='+d:''))
+  .then(function(j){if(j&&j.syncedLyrics)return j.syncedLyrics;return getJSON(api+'get?track_name='+E(tn)+'&artist_name='+E(an)+(d?'&duration='+d:''))})
+  .then(function(j){if(typeof j==='string')return j;if(j&&j.syncedLyrics)return j.syncedLyrics;return getJSON(api+'search?track_name='+E(tn)+'&artist_name='+E(an)).then(best)})
+  .then(function(x){if(x)return x;return getJSON(api+'search?q='+E(tn+' '+an)).then(best)});
 }
 function lyrClass(){document.body.classList.toggle('lyr-on',opts.lyrics&&lyr.lines.length>0)}
 function lyrTick(){

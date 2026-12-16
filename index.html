@@ -24,7 +24,7 @@ var CLOCK_AHEAD_MIN   = 8;   /* the clock runs this many minutes fast */
   --glow2:rgba(0,0,0,.35);
   --hx:30%; --hy:0%;                 /* specular highlight follows the brightest light behind */
   --ga:160deg;                       /* rim light angle, turns with the field */
-  --c1:#fff; --c2:#fff; --c3:#fff;   /* lyric gradient, from the artwork */
+  --lead:#fff;                       /* the artwork's main colour, for the live word */
   --ink:#fff; --ink-dim:rgba(255,255,255,.62);
   --ease:cubic-bezier(.16,1,.3,1);
   --spring:cubic-bezier(.34,1.5,.64,1);
@@ -257,7 +257,7 @@ body.lyr-full .ly{font-size:calc(var(--u)*7.4);margin-bottom:calc(var(--u)*3.4)}
 .ly.past{opacity:.14}
 .ly.near{opacity:.4;filter:blur(.9px)}
 .ly.on{opacity:1;filter:none;transform:scale(1);
-  text-shadow:0 0 calc(var(--u)*3.4) var(--glow),0 0 calc(var(--u)*9) var(--glow2)}
+  text-shadow:0 0 calc(var(--u)*2.6) var(--glow)}
 .ly.gap{letter-spacing:.42em;font-size:calc(var(--u)*3.4)}
 /* Gurmukhi and other mark-carrying scripts: no negative tracking, more leading */
 .ly.ind{letter-spacing:0;line-height:1.5}
@@ -267,20 +267,16 @@ body.lyr-full .ly{font-size:calc(var(--u)*7.4);margin-bottom:calc(var(--u)*3.4)}
 body.light .ly .wd{color:rgba(0,0,0,.26)}
 .ly.on .wd{color:rgba(255,255,255,.4)}
 body.light .ly.on .wd{color:rgba(0,0,0,.3)}
-/* a word already sung: lit with the artwork's own colours */
-.ly.on .wd.sung{background:linear-gradient(100deg,var(--c1),var(--c2) 52%,var(--c3));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:brightness(1.3) saturate(1.5) drop-shadow(0 0 calc(var(--u)*1.6) var(--glow))}
-/* the word being sung: a bright sweep crosses it */
-.ly.on .wd.live{background:linear-gradient(90deg,
-    var(--c1) 0%,var(--c2) calc(var(--p)*1% - 7%),#fff calc(var(--p)*1%),
-    rgba(255,255,255,.34) calc(var(--p)*1% + 5%),rgba(255,255,255,.34) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 calc(var(--u)*1.8) var(--glow))}
-body.light .ly.on .wd.live{background:linear-gradient(90deg,
-    var(--c1) 0%,var(--c2) calc(var(--p)*1% - 7%),#000 calc(var(--p)*1%),
-    rgba(0,0,0,.3) calc(var(--p)*1% + 5%),rgba(0,0,0,.3) 100%);
-  -webkit-background-clip:text;background-clip:text}
+/* a word already sung: the plain lyric colour */
+.ly.on .wd.sung{color:var(--ink)}
+/* the word being sung: the artwork's main colour, glowing, so it is unmistakable */
+.ly.on .wd.live{color:var(--lead);
+  text-shadow:0 1px calc(var(--u)*.5) rgba(0,0,0,.55),
+              0 0 calc(var(--u)*1.6) var(--lead),
+              0 0 calc(var(--u)*4) var(--lead),
+              0 0 calc(var(--u)*9) var(--lead)}
+body.light .ly.on .wd.live{text-shadow:0 1px calc(var(--u)*.5) rgba(255,255,255,.6),
+              0 0 calc(var(--u)*1.6) var(--lead),0 0 calc(var(--u)*4) var(--lead)}
 </style>
 <div class="lyrics" id="lyrics"><div class="ly-track" id="lyTrack"></div></div>
 
@@ -615,7 +611,7 @@ function applyPalette(pal,wave){
   var cx=(r0.left+r0.width/2)/innerWidth, cy=(r0.top+r0.height/2)/innerHeight;
   if(pal==='mono'){
     target=[[8,8,10],[34,34,40],[60,60,68],[20,20,24],[2,2,3]];
-    root.setProperty('--c1','#f4f4f6');root.setProperty('--c2','#d6d6dd');root.setProperty('--c3','#ffffff');
+    root.setProperty('--lead','#ffffff');
     if(wave)bloom={t0:performance.now(),x:cx,y:cy,c:[62,62,70],c2:[30,30,34]};
     body.classList.remove('light');return;
   }
@@ -627,10 +623,10 @@ function applyPalette(pal,wave){
   var Alight=hsl2rgb(a[0],Math.min(1,a[1]*1.05),clamp(a[2]+.18,.4,.78));
   var Adark =hsl2rgb(a[0],Math.min(1,a[1]*1.1 ),clamp(a[2]-.2 ,.12,.42));
   target=[A,B,C,Alight,Adark];
-  /* lyric gradient: bright, legible versions of the same colours */
-  root.setProperty('--c1',rgbs(hsl2rgb(a[0],Math.min(1,a[1]*.85+.35),.68)));
-  root.setProperty('--c2',rgbs(hsl2rgb(c[0],Math.min(1,c[1]*.85+.35),.76)));
-  root.setProperty('--c3',rgbs(hsl2rgb(b[0],Math.min(1,b[1]*.85+.35),.7)));
+  /* the live-word accent: the artwork's main colour, kept legible
+     against whatever part of the field it sits on */
+  var darkField=(lum(a)+lum(b))/2<=.42;
+  root.setProperty('--lead',rgbs(hsl2rgb(a[0],Math.min(1,Math.max(.8,a[1]*.9+.3)),darkField?.68:.34)));
   if(wave)bloom={t0:performance.now(),x:cx,y:cy,c:A,c2:Alight};
   body.classList.toggle('light',(lum(a)+lum(b))/2>.42);
 }
@@ -824,10 +820,10 @@ function lyrTick(){
   if(i<0)return;
   var line=lyr.lines[i],el2=els[i];
   if(!line||!el2||!line.parts||!line.parts.length)return;
-  var live=-1,prog=0;
+  var live=-1;
   for(var j=0;j<line.parts.length;j++){
     var pt=line.parts[j];
-    if(p>=pt.a){live=j;prog=pt.b>pt.a?clamp((p-pt.a)/(pt.b-pt.a),0,1):1}
+    if(p>=pt.a)live=j;
   }
   if(live<0)return;
   var spans=el2.querySelectorAll('.wd');
@@ -835,7 +831,6 @@ function lyrTick(){
     for(var z=0;z<spans.length;z++)spans[z].className='wd'+(z<live?' sung':z===live?' live':'');
     lastLive=live;
   }
-  if(spans[live])spans[live].style.setProperty('--p',(prog*100).toFixed(1));
 }
 setInterval(lyrTick,90);
 $('lyTrack').addEventListener('click',function(e){

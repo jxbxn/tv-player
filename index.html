@@ -2,6 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* TEMP debug for TV: shows JS errors on screen */
+(function(){
+  var box=null,lines=[];
+  function show(t,color){
+    lines.push(t);
+    function put(){
+      if(!document.body){return setTimeout(put,50)}
+      if(!box){box=document.createElement('div');box.id='tvdbg';box.style.cssText='position:fixed;left:20px;right:20px;bottom:20px;z-index:2147483647;font:22px/1.35 monospace;color:#fff;background:rgba(160,0,0,.9);padding:14px 18px;border-radius:10px;white-space:pre-wrap;word-break:break-word;pointer-events:none';document.body.appendChild(box)}
+      if(color)box.style.background=color;
+      box.textContent=lines.slice(-8).join('\n');
+    }
+    put();
+  }
+  window.onerror=function(m,src,l,c,e){show('ERROR: '+m+' (line '+l+':'+c+')'+(e&&e.stack?'\n'+String(e.stack).split('\n').slice(0,3).join('\n'):''),'rgba(160,0,0,.92)')};
+  window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('PROMISE: '+(r&&r.message?r.message:String(r)),'rgba(160,0,0,.92)')});
+  window.__tvdbg=show;
+  window.addEventListener('load',function(){
+    show('TV fix v2 loaded. '+innerWidth+'x'+innerHeight+' '+(navigator.userAgent.match(/Chrome\/[0-9]+/)||['?'])[0],'rgba(0,90,160,.9)');
+    setTimeout(function(){if(box&&lines.length===1){box.parentNode.removeChild(box);box=null;lines=[]}},10000);
+  });
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now Playing TV</title>
 <meta name="claude:search" content="A full-screen Spotify now-playing screen built for a TV. The whole room-facing background is a living field of colour taken from the album cover, so ambient TV backlights match the music. Liquid-glass controls, word-by-word glowing lyrics, an album cover with reflection and bloom, a live queue you can play from, and a large glass clock.">

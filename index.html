@@ -18,7 +18,7 @@ var CLOCK_AHEAD_MIN   = 8;   /* the clock runs this many minutes fast */
 </script>
 <style>
 :root{
-  --u:1vh; --u:min(1vh,.5625vw);
+  --u:1vh; 
   --tint:rgba(255,255,255,.09);      /* live glass tint, set from the artwork */
   --glow:rgba(0,0,0,.35);            /* live colour glow */
   --glow2:rgba(0,0,0,.35);
@@ -31,6 +31,7 @@ var CLOCK_AHEAD_MIN   = 8;   /* the clock runs this many minutes fast */
   --spring:cubic-bezier(.34,1.5,.64,1);
   --glass-blur:calc(var(--u)*1.4);
 }
+@media (max-aspect-ratio:16/9){:root{--u:.5625vw}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#0d0b12;color:var(--ink);
   font-family:"Inter Tight","Noto Sans Gurmukhi",system-ui,-apple-system,"SF Pro Display","Segoe UI",sans-serif;
@@ -55,10 +56,10 @@ button{font:inherit;color:inherit;background:none;border:0}
              inset 0 calc(var(--u)*-1.2) calc(var(--u)*2) rgba(0,0,0,.07),
              0 calc(var(--u)*1.6) calc(var(--u)*4.5) rgba(0,0,0,.14);
   transition:background 1.2s ease, box-shadow .6s ease, transform .5s var(--spring)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+.glass::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:radial-gradient(circle at var(--hx) var(--hy),rgba(255,255,255,.5),rgba(255,255,255,0) 48%);
   opacity:.6;transition:opacity .6s ease}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+.glass::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;padding:1.5px;
   background:linear-gradient(var(--ga),rgba(255,255,255,.95),rgba(255,255,255,.1) 32%,rgba(255,255,255,.06) 62%,rgba(255,255,255,.55));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude}
@@ -77,7 +78,7 @@ body.changing .wob{animation:wobble 1.05s var(--ease)}
 <style>
 .sky{position:fixed;top:0;left:0;width:100%;height:100%;display:block}
 .grain{position:fixed;top:0;left:0;width:100%;height:100%;opacity:.05;pointer-events:none;mix-blend-mode:overlay}
-.stage{position:fixed;inset:0;will-change:transform}
+.stage{position:fixed;top:0;right:0;bottom:0;left:0;will-change:transform}
 </style>
 <canvas class="sky" id="sky"></canvas>
 <canvas class="grain" id="grain" width="256" height="256"></canvas>
@@ -123,8 +124,8 @@ body.lite .art-wrap{animation:none}
   animation:breathe 8s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.42;transform:scale(.92)}to{opacity:.88;transform:scale(1.07)}}
 body.paused .bloom{animation-play-state:paused}
-.frame{position:absolute;inset:0;border-radius:calc(var(--u)*2.6);overflow:hidden}
-.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:filter 1.3s ease}
+.frame{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:calc(var(--u)*2.6);overflow:hidden}
+.art{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:filter 1.3s ease}
 .art.show{opacity:1;z-index:1}
 .art.enter{animation:artIn 1.5s var(--ease) both;z-index:2}
 .art.leave{animation:artOut 1.15s cubic-bezier(.5,0,.2,1) both;z-index:1}
@@ -133,17 +134,17 @@ body.paused .bloom{animation-play-state:paused}
   100%{opacity:1;clip-path:circle(78% at 50% 50%);transform:none;filter:none}}
 @keyframes artOut{to{opacity:0;transform:scale(.82) rotate(-4.5deg);filter:blur(calc(var(--u)*1.8))}}
 body.paused .art.show{filter:saturate(.72) brightness(.94)}
-.sheen{position:absolute;inset:0;border-radius:calc(var(--u)*2.6);pointer-events:none;z-index:3;
+.sheen{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:calc(var(--u)*2.6);pointer-events:none;z-index:3;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1px 0 rgba(255,255,255,.6),
              inset 0 calc(var(--u)*-1) calc(var(--u)*2) rgba(0,0,0,.14);
   background:linear-gradient(var(--ga),rgba(255,255,255,.2),rgba(255,255,255,0) 34%)}
-.shadow{position:absolute;inset:0;border-radius:calc(var(--u)*2.6);z-index:-1;
+.shadow{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:calc(var(--u)*2.6);z-index:-1;
   box-shadow:0 calc(var(--u)*3) calc(var(--u)*7) rgba(0,0,0,.3)}
 .reflect{position:absolute;top:100%;left:0;width:100%;height:46%;overflow:hidden;opacity:.2;
   transform:scaleY(-1);transform-origin:top;pointer-events:none;
   -webkit-mask:linear-gradient(#000,rgba(0,0,0,0) 68%);mask:linear-gradient(#000,rgba(0,0,0,0) 68%);
   filter:blur(calc(var(--u)*.35))}
-.reflect img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--u)*2.6)}
+.reflect img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--u)*2.6)}
 @keyframes morph{0%{transform:scale(1)}26%{transform:scale(.93,.96)}58%{transform:scale(1.03,1.02)}100%{transform:scale(1)}}
 body.changing .art-wrap{animation:morph 1.25s var(--ease)}
 
@@ -175,7 +176,7 @@ body.changing .art-wrap{animation:morph 1.25s var(--ease)}
   background:linear-gradient(90deg,rgba(255,255,255,.75),#fff);
   box-shadow:0 0 calc(var(--u)*1.6) rgba(255,255,255,.75);transition:width .3s linear}
 body.light .fill{background:linear-gradient(90deg,rgba(0,0,0,.6),#111);box-shadow:none}
-.fill::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+.fill::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(100deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 68%);
   background-size:260% 100%;background-repeat:no-repeat;animation:sheen 3.6s linear infinite}
 body.paused .fill::before{animation-play-state:paused;opacity:.3}
@@ -301,17 +302,17 @@ body.light .ly.on .wd{color:rgba(0,0,0,.34)}
    readable whatever colour the moving field happens to be behind it.
    The lozenge is drawn with pseudo-elements, so no word shifts as it lights up. */
 .ly.on .wd.live{position:relative;z-index:0;color:var(--onlead);text-shadow:none}
-.ly.on .wd.live::before{content:"";position:absolute;inset:-.1em -.22em;z-index:-1;
+.ly.on .wd.live::before{content:"";position:absolute;top:-.1em;right:-.22em;bottom:-.1em;left:-.22em;z-index:-1;
   border-radius:.34em;background-color:var(--lead);
   background-image:linear-gradient(100deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 64%);
   background-size:300% 100%;background-repeat:no-repeat;
   box-shadow:0 0 calc(var(--u)*1.2) var(--lead),0 0 calc(var(--u)*3.4) var(--lead);
   animation:sparkle 2.6s linear infinite,pop .5s var(--spring)}
 @keyframes pop{from{transform:scale(.74)}to{transform:scale(1)}}
-.ly.on .wd.live::after{content:"";position:absolute;inset:-.14em -.28em;z-index:-2;
+.ly.on .wd.live::after{content:"";position:absolute;top:-.14em;right:-.28em;bottom:-.14em;left:-.28em;z-index:-2;
   border-radius:.4em;background:var(--lead);filter:blur(calc(var(--u)*1.4));
   animation:twinkle 2.2s ease-in-out infinite}
-.ly.ind .wd.live::before{inset:-.14em -.2em}
+.ly.ind .wd.live::before{top:-.14em;right:-.2em;bottom:-.14em;left:-.2em}
 @keyframes sparkle{from{background-position:150% 0}to{background-position:-50% 0}}
 @keyframes twinkle{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.95;transform:scale(1.06)}}
 body.lite .ly.on .wd.live::before{animation:none}
@@ -364,9 +365,9 @@ body.q-on .q-item:focus,body.q-on .q-item:hover{opacity:1;transform:scale(1.045)
   width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;background:var(--lead);
   box-shadow:0 0 calc(var(--u)*1.4) var(--lead),0 0 0 2px rgba(0,0,0,.25);
   animation:twinkle 2.4s ease-in-out infinite}
-.q-sep{display:flex;align-items:center;gap:calc(var(--u)*1);margin:calc(var(--u)*1.2) 0 calc(var(--u)*1.6);
+.q-sep{display:flex;align-items:center;margin:calc(var(--u)*1.2) 0 calc(var(--u)*1.6);
   font-size:calc(var(--u)*1.55);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);opacity:.75}
-.q-sep::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+.q-sep::after{content:"";flex:1;margin-left:calc(var(--u)*1);height:1px;background:currentColor;opacity:.3}
 .q-txt{min-width:0}
 .q-t{display:block;font-size:calc(var(--u)*2.15);font-weight:600;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-a{display:block;font-size:calc(var(--u)*1.8);color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--u)*.25)}
@@ -419,10 +420,10 @@ body.lyr-full .chip{opacity:0}
 
 <style>
 /* ===== settings ===== */
-.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:flex;align-items:center;justify-content:center;
   background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .sheet.open{opacity:1;pointer-events:auto}
-.card{width:min(92vw,960px);max-height:92vh;overflow:auto;border-radius:calc(var(--u)*3.4);
+.card{width:92vw;max-width:960px;max-height:92vh;overflow:auto;border-radius:calc(var(--u)*3.4);
   padding:calc(var(--u)*4.4);color:#fff;background:rgba(18,16,24,.62);
   -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 90px rgba(0,0,0,.5);
@@ -438,7 +439,8 @@ body.lyr-full .chip{opacity:0}
   border-radius:calc(var(--u)*1.4);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);
   color:#fff;margin:calc(var(--u)*.6) 0 calc(var(--u)*1.8)}
 .card input:focus{outline:2px solid #fff}
-.row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.1)}
+.row{display:flex;flex-wrap:wrap;margin:0 calc(var(--u)*-1.1) calc(var(--u)*-1.1) 0}
+.row>*{margin:0 calc(var(--u)*1.1) calc(var(--u)*1.1) 0}
 .cta{font-size:calc(var(--u)*1.95);font-weight:600;padding:calc(var(--u)*1.4) calc(var(--u)*2.6);
   border-radius:calc(var(--u)*5);cursor:pointer;background:rgba(255,255,255,.14);color:#fff;
   transition:transform .4s var(--spring),background .3s}

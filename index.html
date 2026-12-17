@@ -109,7 +109,7 @@ body.lyr-full .clock{opacity:.5;transform:scale(.56);transform-origin:left top}
 body.q-on .main{transform:translateY(-50%) scale(.78)}
 body.lyr-side .main,body.lyr-side.q-on .main{transform:translateY(-50%) scale(.72)}
 body.lyr-full .main,body.lyr-full.q-on .main{top:auto;bottom:calc(var(--u)*4.5);
-  transform:scale(.44);transform-origin:left bottom}
+  transform:scale(.58);transform-origin:left bottom}
 
 .art-wrap{position:relative;flex:none;width:calc(var(--u)*62);height:calc(var(--u)*62);
   margin-right:calc(var(--u)*6);transition:transform 1.3s var(--spring)}
@@ -149,7 +149,7 @@ body.changing .art-wrap{animation:morph 1.25s var(--ease)}
 
 .meta{width:calc(var(--u)*54);min-width:0;display:flex;flex-direction:column;justify-content:center;
   /* room for the second control bar, so title through controls stay within the sleeve */
-  padding-bottom:calc(var(--u)*11.4)}
+  padding-bottom:calc(var(--u)*4.6)}
 .swap{position:relative}
 .swap>span{display:block}
 .swap>.out{position:absolute;top:0;left:0;right:0;animation:txtOut .44s cubic-bezier(.4,0,.2,1) both}
@@ -193,14 +193,16 @@ body.light .fill::after{background:#111;box-shadow:0 0 calc(var(--u)*1.5) rgba(0
 .hint.show{opacity:1;transform:none}
 
 .ctrls{position:relative;display:flex;align-items:center;margin-top:calc(var(--u)*2.6);
-  /* the padding keeps the hidden bar inside the hover area, the margin cancels its layout */
-  padding-bottom:calc(var(--u)*9);margin-bottom:calc(var(--u)*-9);
   transition:opacity .42s ease-out,transform .42s ease-out}
+/* an invisible bridge below the buttons, so moving the pointer down to the
+   second bar does not pass through a gap and close it */
+.ctrls::after{content:"";position:absolute;top:100%;left:0;
+  width:calc(var(--u)*42);height:calc(var(--u)*9)}
 body.idle .ctrls{opacity:0;transform:scale(.99)}
 /* while the second bar is in use it stays, however long you take */
 body.extras-on .ctrls{opacity:1;transform:none}
 .pod{display:flex;align-items:center;border-radius:calc(var(--u)*9);padding:calc(var(--u)*1.1)}
-.extras{position:absolute;top:100%;left:0;margin-top:calc(var(--u)*.7);
+.extras{position:absolute;top:100%;left:0;margin-top:calc(var(--u)*1.1);z-index:2;
   display:flex;align-items:center;border-radius:calc(var(--u)*7);padding:calc(var(--u)*.8);
   opacity:0;pointer-events:none;transform:translateY(calc(var(--u)*-1.8)) scale(.92);
   transform-origin:left top;
@@ -270,9 +272,9 @@ body.light .btn.play:focus{background:#000}
   -webkit-mask:linear-gradient(transparent 1%,#000 13%,#000 84%,transparent);
   mask:linear-gradient(transparent 1%,#000 13%,#000 84%,transparent)}
 body.lyr-side .lyrics,body.lyr-full .lyrics{opacity:1;pointer-events:auto}
-body.lyr-full .lyrics{left:calc(var(--u)*6.4);width:auto;bottom:calc(var(--u)*34)}
+body.lyr-full .lyrics{left:calc(var(--u)*6.4);width:auto;bottom:calc(var(--u)*44)}
 body.q-on .lyrics{opacity:0;pointer-events:none}
-.ly-track{position:absolute;left:0;right:0;top:50%;padding:0 9% 0 2%;will-change:transform}
+.ly-track{position:absolute;left:0;right:0;top:50%;padding:0 9% 0 4.5%;will-change:transform}
 .ly{font-size:calc(var(--u)*4.4);font-weight:700;line-height:1.26;letter-spacing:-.024em;
   margin-bottom:calc(var(--u)*2.2);cursor:pointer;transform-origin:left center;
   color:var(--ink);opacity:.4;filter:blur(1.5px);transform:scale(.9) translateZ(0);
@@ -491,7 +493,7 @@ var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
 var REDIRECT=location.origin+location.pathname;
 var SCOPES="user-read-playback-state user-modify-playback-state user-read-currently-playing";
 var framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
-var NEAR_END=20000, ACTIVE_MS=6000, IDLE_MS=4000, EXTRAS_MS=14000;
+var NEAR_END=20000, ACTIVE_MS=6000, IDLE_MS=4000, EXTRAS_MS=26000;
 
 /* ---------------- settings ---------------- */
 function pick(v,allowed,dflt){return allowed.indexOf(v)>=0?v:dflt}
@@ -720,13 +722,17 @@ function swapText(el,html,delay){
 /* shrink the title until it fits two lines, whatever the language */
 var TITLE_SIZES=[6.6,5.8,5,4.3,3.7,3.2];
 function fitTitle(){
-  var el=$('title');
+  var el=$('title'),span=el.querySelector('span.cur');
+  if(!span)return;
   for(var i=0;i<TITLE_SIZES.length;i++){
     el.style.fontSize='calc(var(--u)*'+TITLE_SIZES[i]+')';
     /* once the type is small, let a very long name run to three lines
        rather than shrinking it past readability across a room */
     el.style.maxHeight=TITLE_SIZES[i]<=4.3?'3.62em':'';
-    if(el.scrollHeight<=el.clientHeight+1)return;
+    /* measure the incoming title only: the outgoing one is still on screen,
+       and counting it would shrink every title to the smallest step */
+    var cap=parseFloat(getComputedStyle(el).maxHeight);
+    if(!cap||span.offsetHeight<=cap+1)return;
   }
 }
 addEventListener('resize',fitTitle);
@@ -841,7 +847,12 @@ function wake(){
   },IDLE_MS);
   clearTimeout(extrasT);
   if(body.classList.contains('extras-on'))
-    extrasT=setTimeout(function(){showExtras(false)},EXTRAS_MS);
+    extrasT=setTimeout(function(){
+      var ae=document.activeElement;
+      /* still sitting on one of its buttons: leave it open */
+      if(ae&&ROW2.indexOf(ae.id)>=0){wake();return}
+      showExtras(false);
+    },EXTRAS_MS);
   return was}
 ['mousemove','pointerdown','touchstart'].forEach(function(e){document.addEventListener(e,wake,{passive:true})});
 wake();

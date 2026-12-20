@@ -21,11 +21,10 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink);
 .clock small{font-size:.42em;font-weight:500;margin-left:.12em}
 body.no-clock .clock{display:none}
 .main{position:absolute;top:50%;left:calc(var(--u)*6.4);transform:translateY(-50%);
-  display:flex;align-items:flex-start;gap:calc(var(--u)*4.6)}
+  display:flex;align-items:flex-start;gap:calc(var(--u)*5.6)}
 .art-wrap{position:relative;flex:none;width:calc(var(--u)*62);height:calc(var(--u)*62);
   border-radius:calc(var(--u)*3.2);overflow:hidden;
-  box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.45),0 0 calc(var(--u)*12) calc(var(--u)*2) var(--glow,rgba(80,60,120,.35));
-  transition:box-shadow 1.5s var(--ease)}
+  box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.5)}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
 .art.enter,.art.show{opacity:1}.art.leave{opacity:0}
 #artR{display:none}
@@ -62,9 +61,7 @@ body.no-clock .clock{display:none}
   width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);transition:transform .3s var(--spring),opacity .3s}
 .btn:focus{box-shadow:0 0 0 2px rgba(255,255,255,.8)}
 .btn svg{width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);fill:#fff;transition:transform .2s var(--spring)}
-.btn.play{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);background:rgba(255,255,255,.12);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.play{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);background:rgba(255,255,255,.14)}
 .btn.play svg{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6)}
 .btn.press svg{transform:scale(.82)}
 .btn.small{width:calc(var(--u)*4.8);height:calc(var(--u)*4.8);opacity:.7}
@@ -119,8 +116,7 @@ body.q-on .queue{transform:translateX(0);opacity:1;pointer-events:auto}
 .q-glass{height:100%;display:flex;flex-direction:column;overflow:hidden;
   border-radius:calc(var(--u)*3.4) 0 0 calc(var(--u)*3.4);
   padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.4);
-  background:rgba(0,0,0,.45);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
-  box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+  background:rgba(10,10,14,.82)}
 .q-scroll{position:relative;flex:1;overflow:hidden;
   -webkit-mask:linear-gradient(transparent,#000 7%,#000 90%,transparent);
   mask:linear-gradient(transparent,#000 7%,#000 90%,transparent)}
@@ -171,9 +167,8 @@ body.vib-off .title,body.vib-off .artist,body.vib-off .clock{color:var(--lead)}
   background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s ease}
 .sheet.open{opacity:1;pointer-events:auto}
 .card{width:min(92vw,860px);max-height:92vh;overflow:auto;border-radius:calc(var(--u)*3.4);
-  padding:calc(var(--u)*4.4);color:#fff;background:rgba(18,16,24,.75);
-  backdrop-filter:blur(32px) saturate(1.3);-webkit-backdrop-filter:blur(32px) saturate(1.3);
-  box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  padding:calc(var(--u)*4.4);color:#fff;background:rgba(18,16,24,.92);
+  box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.5);
   transform:scale(.95) translateY(16px);transition:transform .5s var(--spring)}
 .sheet.open .card{transform:none}
 .card h2{font-size:calc(var(--u)*3.6);font-weight:700;letter-spacing:-.03em;margin-bottom:calc(var(--u)*.6)}
@@ -221,12 +216,12 @@ body.vib-off .title,body.vib-off .artist,body.vib-off .clock{color:var(--lead)}
       </button>
       <button class="btn" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm8.5 0h2V6h-2v12z"/></svg></button>
       <button class="btn small" id="lyr" aria-label="Lyrics"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 9H7v-2h6v2zm3 4H7v-2h9v2zm-3-8V3.5L18.5 9H13z"/></svg></button>
+      <button class="btn small" id="menu" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
     </div>
     <div class="extras">
       <button class="btn small" id="shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
       <button class="btn small" id="repeat" aria-label="Repeat" style="position:relative"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg><span id="rep1">1</span></button>
       <button class="btn small" id="vivid" aria-label="Vibrancy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M2 12h2m16 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
-      <button class="btn small" id="menu" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
     </div>
   </div>
 </div>
@@ -361,39 +356,36 @@ function field(c){var s=c.s,l=c.l;
   if(s<.1)return[c.h,s,clamp(l,.22,.62)];
   s=Math.min(1,Math.max(.62,s*1.25));l=clamp(l,.34,.6);return[c.h,s,l]}
 
-/* aurora — 5 blobs, smaller canvas */
+/* aurora — 3 blobs, tiny canvas, low fps for TV */
 var sky=$('sky'),sx=sky.getContext('2d');
-var target=[[44,36,66],[64,46,86],[38,56,86],[86,66,116],[26,22,46]];
+var target=[[58,56,62],[72,70,76],[48,46,52]];
 var now2=target.map(function(c){return c.slice()});
 var blobs=[
-  {c:0,c2:3,x:.2,y:.28,ax:.3,ay:.26,sx:.36,sy:.45,p:0,r:.62},
-  {c:1,c2:1,x:.8,y:.72,ax:.28,ay:.3,sx:.41,sy:.33,p:2,r:.52},
-  {c:4,c2:0,x:.84,y:.2,ax:.26,ay:.22,sx:.5,sy:.4,p:4,r:.5},
-  {c:3,c2:0,x:.18,y:.84,ax:.28,ay:.22,sx:.39,sy:.52,p:1,r:.5},
-  {c:2,c2:2,x:.96,y:.5,ax:.06,ay:.4,sx:.37,sy:.25,p:1.4,r:.38}
+  {c:0,c2:2,x:.25,y:.3,ax:.28,ay:.24,sx:.3,sy:.38,p:0,r:.65},
+  {c:1,c2:0,x:.75,y:.7,ax:.26,ay:.28,sx:.35,sy:.3,p:2,r:.55},
+  {c:2,c2:1,x:.8,y:.2,ax:.22,ay:.2,sx:.4,sy:.35,p:4,r:.5}
 ];
-function sizeSky(){sky.width=180;sky.height=Math.max(50,Math.round(180*innerHeight/innerWidth))}
+function sizeSky(){sky.width=120;sky.height=Math.max(40,Math.round(120*innerHeight/innerWidth))}
 sizeSky();addEventListener('resize',sizeSky);
-var phase=0,lastF=0,fpsCap=50,fc=0,speed=1;
+var phase=0,lastF=0,fpsCap=83,fc=0,speed=1;
 function drawSky(ts){
   requestAnimationFrame(drawSky);
   if(lastF&&ts-lastF<fpsCap)return;
-  var dt=lastF?Math.min(100,ts-lastF):16;lastF=ts;fc++;
-  var want=body.classList.contains('paused')?.3:1;speed+=(want-speed)*.03;
+  var dt=lastF?Math.min(120,ts-lastF):16;lastF=ts;fc++;
+  var want=body.classList.contains('paused')?.25:1;speed+=(want-speed)*.02;
   phase+=dt/1000*speed;
-  var k=1-Math.pow(1-.04,dt/16.7),W=sky.width,H=sky.height,i,j;
-  for(i=0;i<5;i++)for(j=0;j<3;j++)now2[i][j]+=(target[i][j]-now2[i][j])*k;
+  var k=1-Math.pow(1-.035,dt/16.7),W=sky.width,H=sky.height,i,j;
+  for(i=0;i<3;i++)for(j=0;j<3;j++)now2[i][j]+=(target[i][j]-now2[i][j])*k;
   var g=sx.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,rgba(now2[0],1));g.addColorStop(1,rgba(now2[4],1));
+  g.addColorStop(0,rgba(now2[0],1));g.addColorStop(1,rgba(now2[2],1));
   sx.fillStyle=g;sx.fillRect(0,0,W,H);
   for(var b=0;b<blobs.length;b++){
     var o=blobs[b],dx=Math.sin(phase*o.sx+o.p)*o.ax,dy=Math.cos(phase*o.sy+o.p*1.3)*o.ay;
-    var cs=Math.cos(phase*.04),sn=Math.sin(phase*.04);
-    var x2=(.5+(o.x-.5)*cs-(o.y-.5)*sn+dx)*W,y2=(.5+(o.x-.5)*sn+(o.y-.5)*cs+dy)*H;
-    var m=(Math.sin(phase*.22+o.p*1.7)+1)/2,ca=now2[o.c],cb=now2[o.c2];
+    var x2=(.5+(o.x-.5+dx))*W,y2=(.5+(o.y-.5+dy))*H;
+    var m=(Math.sin(phase*.2+o.p*1.5)+1)/2,ca=now2[o.c],cb=now2[o.c2];
     var col=[ca[0]+(cb[0]-ca[0])*m,ca[1]+(cb[1]-ca[1])*m,ca[2]+(cb[2]-ca[2])*m];
     var rg=sx.createRadialGradient(x2,y2,0,x2,y2,o.r*W);
-    rg.addColorStop(0,rgba(col,.85));rg.addColorStop(.5,rgba(col,.4));rg.addColorStop(1,rgba(col,0));
+    rg.addColorStop(0,rgba(col,.8));rg.addColorStop(.6,rgba(col,.3));rg.addColorStop(1,rgba(col,0));
     sx.fillStyle=rg;sx.fillRect(0,0,W,H);
   }
 }
@@ -402,21 +394,19 @@ requestAnimationFrame(drawSky);
 var lastPal=null;
 function applyPalette(pal){
   lastPal=pal;
-  if(pal==='mono'){target=[[8,8,10],[34,34,40],[60,60,68],[20,20,24],[2,2,3]];
+  if(pal==='mono'){target=[[30,30,34],[50,50,56],[18,18,22]];
     root.setProperty('--lead','#ffffff');root.setProperty('--onlead','#0c0c0e');return}
   var a=field(pal[0]),b=field(pal[1]),c=field(pal[2]);
   if(hueDist(a[0],b[0])<20&&Math.abs(a[2]-b[2])<.2)b[2]=clamp(a[2]-.22,.12,.7);
   if(hueDist(a[0],c[0])<20&&Math.abs(a[2]-c[2])<.16)c[2]=clamp(a[2]+.2,.2,.78);
   var A=hsl2rgb(a[0],a[1],a[2]),B=hsl2rgb(b[0],b[1],b[2]),C=hsl2rgb(c[0],c[1],c[2]);
-  target=[A,B,C,hsl2rgb(a[0],Math.min(1,a[1]*1.05),clamp(a[2]+.18,.4,.78)),
-    hsl2rgb(a[0],Math.min(1,a[1]*1.1),clamp(a[2]-.2,.12,.42))];
+  target=[A,B,C];
   var darkField=(lum(a)+lum(b))/2<=.42;
   var leadH=a[0],leadS=Math.min(1,Math.max(.8,a[1]*.9+.3)),leadL=darkField?.6:.44;
   root.setProperty('--lead',rgbs(hsl2rgb(leadH,leadS,leadL)));
   root.setProperty('--onlead',lum([leadH,leadS,leadL])>.42?'#0c0c0e':'#ffffff');
-  root.setProperty('--glow',rgba(hsl2rgb(a[0],Math.min(1,a[1]*1.1),clamp(a[2],.3,.55)),.4));
 }
-var neutral=[{h:255,s:.3,l:.26},{h:282,s:.3,l:.33},{h:218,s:.3,l:.3}];
+var neutral=[{h:220,s:.06,l:.22},{h:220,s:.05,l:.28},{h:220,s:.04,l:.18}];
 
 /* now playing */
 var cur={id:null,progress:0,duration:0,playing:false,stamp:0};
@@ -706,7 +696,7 @@ function openSetup(msg){$('redir').textContent=REDIRECT;$('cid').value=clientId(
   $('spotifyBox').style.display=tok?'none':'';if(msg)$('setupNote').textContent=msg;
   $('setup').classList.add('open');wake();setTimeout(function(){(tok||clientId()?$('closeSetup'):$('cid')).focus()},60)}
 function closeSetup(){$('setup').classList.remove('open');$('play').focus()}
-var ROW1=['prev','play','next','lyr'],ROW2=['shuffle','repeat','vivid','menu'];
+var ROW1=['prev','play','next','lyr','menu'],ROW2=['shuffle','repeat','vivid'];
 function showExtras(on){body.classList.toggle('extras-on',!!on)}
 document.addEventListener('keydown',function(e){
   if($('setup').classList.contains('open')){if(e.key==='Escape'||e.keyCode===10009||e.keyCode===461)closeSetup();return}

@@ -79,9 +79,10 @@ body:not(.idle) .main{opacity:1;transition:opacity .4s var(--ease)}
 body.hide-cursor,body.hide-cursor *{cursor:none}
 .lyrics{position:absolute;top:0;bottom:0;width:calc(var(--u)*52);overflow:hidden;pointer-events:auto;
   opacity:0;transition:opacity .6s var(--ease);
-  -webkit-mask:linear-gradient(transparent 8%,#000 25%,#000 55%,transparent 92%);
-  mask:linear-gradient(transparent 8%,#000 25%,#000 55%,transparent 92%)}
+  -webkit-mask:linear-gradient(transparent 4%,#000 18%,#000 72%,transparent 96%);
+  mask:linear-gradient(transparent 4%,#000 18%,#000 72%,transparent 96%)}
 body.lyr-side .lyrics{right:calc(var(--u)*6.4);opacity:1}
+body.lyr-side .meta{max-width:calc(var(--u)*44)}
 body.lyr-full .lyrics{left:calc(var(--u)*6.4);right:calc(var(--u)*6.4);width:auto;opacity:1}
 body.lyr-full .main{opacity:.15;transform:translateY(-50%) scale(.88);pointer-events:none}
 #lyTrack{position:absolute;left:0;right:0;will-change:transform}
@@ -146,10 +147,10 @@ body.idle .chip{opacity:0}
   background:rgba(0,0,0,.7);color:#fff;transform:translate(-50%,-160%) scale(.9);opacity:0;pointer-events:none;
   transition:transform .5s var(--spring),opacity .3s ease}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
-body.vib-borders #sky{-webkit-mask:linear-gradient(to right,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%),
-  linear-gradient(to bottom,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%);
-  -webkit-mask-composite:source-over;mask:linear-gradient(to right,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%),
-  linear-gradient(to bottom,#000 0%,#000 8%,transparent 22%,transparent 78%,#000 92%,#000 100%);mask-composite:add}
+body.vib-borders #sky{-webkit-mask:linear-gradient(to right,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%),
+  linear-gradient(to bottom,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%);
+  -webkit-mask-composite:source-over;mask:linear-gradient(to right,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%),
+  linear-gradient(to bottom,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%);mask-composite:add}
 body.vib-off #sky{opacity:0}
 body.vib-off .title,body.vib-off .artist,body.vib-off .clock{color:var(--lead)}
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;

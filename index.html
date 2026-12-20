@@ -88,7 +88,13 @@ body.lyr-side .title{font-size:calc(var(--u)*5.2)}
 body.lyr-side .artist{font-size:calc(var(--u)*2.4)}
 body.lyr-full .lyrics{left:calc(var(--u)*12);right:calc(var(--u)*12);width:auto;opacity:1;
   text-align:center}
-body.lyr-full .main{opacity:.08;transform:translateY(-50%) scale(.85);pointer-events:none;filter:blur(4px)}
+body.lyr-full .main{opacity:0;transform:translateY(-50%) scale(.85);pointer-events:none;filter:blur(4px)}
+body.lyr-full .controls{position:fixed;bottom:calc(var(--u)*5);left:50%;transform:translateX(-50%);
+  opacity:.5;pointer-events:auto;z-index:10;transition:opacity .4s var(--ease)}
+body.lyr-full .controls:hover,body.lyr-full .controls:focus-within{opacity:1}
+body.lyr-full .extras{position:fixed;bottom:calc(var(--u)*1.2);left:50%;transform:translateX(-50%);
+  opacity:0;pointer-events:auto;z-index:10}
+body.lyr-full .extras:focus-within{opacity:.6}
 #lyTrack{position:absolute;left:0;right:0;will-change:transform}
 .ly{font-size:calc(var(--u)*4.2);font-weight:600;line-height:1.28;letter-spacing:-.02em;
   color:rgba(255,255,255,.22);margin-bottom:calc(var(--u)*2.2);cursor:pointer;

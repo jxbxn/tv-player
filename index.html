@@ -77,6 +77,8 @@ body.no-clock .clock{display:none}
 body.idle .main{opacity:0;transition:opacity 1.5s var(--ease)}
 body:not(.idle) .main{opacity:1;transition:opacity .4s var(--ease)}
 body.hide-cursor,body.hide-cursor *{cursor:none}
+body.q-on .main{transform:translateY(-50%) translateX(calc(var(--u)*-6));transition:transform .8s var(--ease),opacity .4s var(--ease)}
+body.q-on .lyrics{opacity:0!important}
 .lyrics{position:absolute;top:0;bottom:0;width:calc(var(--u)*46);overflow:hidden;pointer-events:auto;
   opacity:0;transition:opacity .6s var(--ease);
   -webkit-mask:linear-gradient(transparent 4%,#000 18%,#000 72%,transparent 96%);
@@ -109,13 +111,14 @@ body.lyr-full .ly.ind{font-size:calc(var(--u)*5)}
 .ly .wd.sung{color:rgba(255,255,255,.35)}
 .ly.on .wd.live{color:var(--lead);text-shadow:0 0 calc(var(--u)*1.6) var(--lead)}
 .ly.gap{font-size:calc(var(--u)*2);letter-spacing:.6em;opacity:.3}
-.queue{position:absolute;top:50%;right:calc(var(--u)*6.4);
-  width:calc(var(--u)*66);height:calc(var(--u)*68);opacity:0;pointer-events:none;
-  transform:translate(calc(100% + var(--u)*8),-50%);
+.queue{position:absolute;top:calc(var(--u)*4);right:0;bottom:calc(var(--u)*4);
+  width:calc(var(--u)*52);opacity:0;pointer-events:none;
+  transform:translateX(calc(100% + var(--u)*4));
   transition:transform .8s var(--ease),opacity .4s var(--ease)}
-body.q-on .queue{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+body.q-on .queue{transform:translateX(0);opacity:1;pointer-events:auto}
 .q-glass{height:100%;display:flex;flex-direction:column;overflow:hidden;
-  border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*3) calc(var(--u)*2.4) calc(var(--u)*2.2);
+  border-radius:calc(var(--u)*3.4) 0 0 calc(var(--u)*3.4);
+  padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.4);
   background:rgba(0,0,0,.45);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
   box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .q-scroll{position:relative;flex:1;overflow:hidden;

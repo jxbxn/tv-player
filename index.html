@@ -77,14 +77,15 @@ body.no-clock .clock{display:none}
 body.idle .main{opacity:0;transition:opacity 1.5s var(--ease)}
 body:not(.idle) .main{opacity:1;transition:opacity .4s var(--ease)}
 body.hide-cursor,body.hide-cursor *{cursor:none}
-.lyrics{position:absolute;top:0;bottom:0;width:calc(var(--u)*52);overflow:hidden;pointer-events:auto;
+.lyrics{position:absolute;top:0;bottom:0;width:calc(var(--u)*46);overflow:hidden;pointer-events:auto;
   opacity:0;transition:opacity .6s var(--ease);
   -webkit-mask:linear-gradient(transparent 4%,#000 18%,#000 72%,transparent 96%);
   mask:linear-gradient(transparent 4%,#000 18%,#000 72%,transparent 96%)}
 body.lyr-side .lyrics{right:calc(var(--u)*6.4);opacity:1}
 body.lyr-side .meta{max-width:calc(var(--u)*44)}
-body.lyr-full .lyrics{left:calc(var(--u)*6.4);right:calc(var(--u)*6.4);width:auto;opacity:1}
-body.lyr-full .main{opacity:.15;transform:translateY(-50%) scale(.88);pointer-events:none}
+body.lyr-full .lyrics{left:calc(var(--u)*12);right:calc(var(--u)*12);width:auto;opacity:1;
+  text-align:center}
+body.lyr-full .main{opacity:.08;transform:translateY(-50%) scale(.85);pointer-events:none;filter:blur(4px)}
 #lyTrack{position:absolute;left:0;right:0;will-change:transform}
 .ly{font-size:calc(var(--u)*4.2);font-weight:600;line-height:1.28;letter-spacing:-.02em;
   color:rgba(255,255,255,.22);margin-bottom:calc(var(--u)*2.2);cursor:pointer;
@@ -151,6 +152,7 @@ body.vib-borders #sky{-webkit-mask:linear-gradient(to right,#000 0%,#000 1.5%,tr
   linear-gradient(to bottom,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%);
   -webkit-mask-composite:source-over;mask:linear-gradient(to right,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%),
   linear-gradient(to bottom,#000 0%,#000 1.5%,transparent 5%,transparent 95%,#000 98.5%,#000 100%);mask-composite:add}
+body.lyr-full.vib-borders #sky{-webkit-mask:none;mask:none}
 body.vib-off #sky{opacity:0}
 body.vib-off .title,body.vib-off .artist,body.vib-off .clock{color:var(--lead)}
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
